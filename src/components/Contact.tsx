@@ -20,7 +20,7 @@ ${data.get('email')}`);
       <div className="contact-details"><a href="mailto:haris.laeeq0324@gmail.com">haris.laeeq0324@gmail.com</a><a href="tel:+923340003180">+92 334 0003180</a><a href="https://www.linkedin.com/in/haris-laeeq-888238341/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/Haris0324" target="_blank" rel="noreferrer">GitHub ↗</a></div>
     </div>
     <form className="contact-form" onSubmit={handleSubmit}>
-      <div className="form-row"><label>Your name<input name="name" required autoComplete="name" placeholder="Jane Smith" maxLength={100} /></label><label>Email address<input name="email" required type="email" autoComplete="email" placeholder="jane@example.com" maxLength={254} /></label></div>
+      <div className="form-row"><label>Your name<input name="name" required autoComplete="name" placeholder="Haris Laeeq" maxLength={100} /></label><label>Email address<input name="email" required type="email" autoComplete="email" placeholder="haris-laeeq@gmail.com" maxLength={254} /></label></div>
       <label>Subject<input name="subject" required placeholder="Project enquiry" maxLength={150} /></label>
       <label>Message<textarea name="message" required rows={5} placeholder="Tell me a little about your project..." maxLength={3000} /></label>
       <button className="button primary" type="submit">Compose email ↗</button>

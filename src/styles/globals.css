@@ -124,3 +124,76 @@ h1 span { color: var(--accent); }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
 .project-highlights { padding-left: 19px; margin-top: 13px; color: var(--muted); font-size: 14px; }
+
+/* Motion and interactive states */
+@keyframes hero-arrive {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes portrait-arrive {
+  from { opacity: 0; transform: translateY(18px) rotate(0); }
+  to { opacity: 1; transform: translateY(0) rotate(2deg); }
+}
+.hero-copy > * { animation: hero-arrive .65s both cubic-bezier(.2,.7,.2,1); }
+.hero-copy > :nth-child(2) { animation-delay: .06s; }
+.hero-copy > :nth-child(3) { animation-delay: .12s; }
+.hero-copy > :nth-child(4) { animation-delay: .18s; }
+.hero-copy > :nth-child(5) { animation-delay: .24s; }
+.hero-copy > :nth-child(6) { animation-delay: .3s; }
+.hero-copy > :nth-child(7) { animation-delay: .36s; }
+.portrait { animation: portrait-arrive .85s .12s both cubic-bezier(.2,.7,.2,1); }
+.nav-links a, .socials a, .project-link, .contact-details a {
+  transition: color .2s ease;
+}
+.nav-links a { position: relative; }
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .25s ease;
+}
+.nav-links a:hover::after, .nav-links a:focus-visible::after { transform: scaleX(1); }
+.nav-contact, .button, .info-card, .role-card, .project-card, .tags span {
+  transition: transform .25s ease, border-color .25s ease, background-color .25s ease, box-shadow .25s ease;
+}
+.project-art .art-symbol { transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.project-card:hover .art-symbol, .project-card:focus-within .art-symbol { transform: translateY(-4px) scale(1.12); }
+.project-card:hover, .project-card:focus-within { border-color: #527567; box-shadow: 0 16px 38px #0003; }
+.info-card:hover, .role-card:hover { border-color: #527567; }
+.contact-form input, .contact-form textarea {
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.contact-form input:focus, .contact-form textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px #9be8c51c;
+}
+@keyframes section-arrive {
+  from { opacity: .35; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@supports (animation-timeline: view()) {
+  .section-heading, .project-card, .info-card, .role-card, .contact-form {
+    animation: section-arrive linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 25%;
+  }
+}
+@media (max-width: 680px) {
+  @keyframes portrait-arrive {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: .01ms !important;
+  }
+}
