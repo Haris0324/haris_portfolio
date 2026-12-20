@@ -1,141 +1,43 @@
-'use client';
-
-import { useEffect, useRef } from 'react';
-import styles from './Projects.module.css';
-
-const ExternalIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" />
-    <polyline points="15 3 21 3 21 9" />
-    <line x1="10" y1="14" x2="21" y2="3" />
-  </svg>
-);
-
-const ArrowIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-    <path d="M5 12h14M12 5l7 7-7 7" />
-  </svg>
-);
-
 const projects = [
   {
-    emoji: '🛒',
-    colorClass: 'cartify',
-    name: 'Cartify',
-    subtitle: 'Full-Stack E-Commerce Platform',
-    url: 'https://cartify-frontend-khaki.vercel.app/',
-    desc: 'A scalable MERN-based e-commerce platform with responsive UI, optimized UX, and enterprise-grade features for modern online shopping.',
-    features: [
-      'Secure authentication via JWT, Passport.js & Google OAuth with role-based access control',
-      'Stripe payment gateway with webhook handling for complete order lifecycle management',
-      'Advanced product search, filtering, reviews & admin dashboard for inventory control',
-      'Optimized RESTful APIs and MongoDB schemas for performance at scale',
-    ],
-    techs: [
-      { label: 'React.js', color: 'cyan' },
-      { label: 'Node.js', color: 'cyan' },
-      { label: 'Express.js', color: 'cyan' },
-      { label: 'MongoDB', color: 'green' },
-      { label: 'Stripe API', color: 'purple' },
-    ],
-    btnGradient: 'linear-gradient(135deg, #00d4ff, rgba(0,212,255,0.7))',
+    name: 'FinTrack', type: 'Financial intelligence · 1 year', label: 'Visit live site',
+    url: 'https://fin-track-nine-sigma.vercel.app/', color: 'mint',
+    description: 'An AI-powered platform monitoring global market and Bitcoin news in real time. It analyzes sentiment and urgency, recognizes historical patterns, predicts potential market impact and delivers timely alerts.',
+    highlights: ['Automated news collection and real-time alerts', 'Sentiment analysis, historical pattern recognition and predictive modeling'],
+    tags: ['Python', 'PyTorch', 'Hugging Face', 'XGBoost', 'Scikit-learn', 'Pandas', 'NumPy', 'BeautifulSoup4', 'Feedparser', 'RSS', 'WebSockets', 'CryptoPanic API', 'NLP', 'Predictive analytics']
   },
   {
-    emoji: '🤖',
-    colorClass: 'cvgenius',
-    name: 'CV Genius AI',
-    subtitle: 'AI-Powered Resume Builder SaaS',
-    url: 'https://cv-genius-ai-ten.vercel.app/',
-    desc: 'A full-stack AI SaaS platform that generates ATS-optimized resumes using large language models, with subscription billing and intelligent rate limiting.',
-    features: [
-      'Google Gemini AI transforms unstructured input into professional, ATS-optimized resume content',
-      'Secure NextAuth authentication with OAuth and credential-based login flows',
-      'Stripe subscription system with webhook automation for access control and billing',
-      'Redis (Upstash) caching for global rate limiting — prevents API abuse at scale',
-    ],
-    techs: [
-      { label: 'Next.js', color: 'purple' },
-      { label: 'MongoDB', color: 'green' },
-      { label: 'Gemini AI', color: 'cyan' },
-      { label: 'Stripe', color: 'purple' },
-      { label: 'Redis', color: 'green' },
-    ],
-    btnGradient: 'linear-gradient(135deg, #7c3aed, rgba(124,58,237,0.7))',
+    name: 'Meridian Research Studio', type: 'Autonomous AI research · 2 months', label: 'View GitHub repo',
+    url: 'https://github.com/Haris0324/Meridian-Research-Studio', color: 'violet',
+    description: 'An autonomous research assistant that gathers information from web sources and uploaded documents, plans multi-step research and produces structured, source-backed reports with conversational context.',
+    highlights: ['Multi-step planning and external tool integration', 'Retrieval-augmented generation and conversational context'],
+    tags: ['Python', 'LangChain', 'LangGraph', 'FastAPI', 'Pydantic', 'LLM APIs', 'RAG', 'PostgreSQL', 'pgvector', 'Tavily', 'PyMuPDF', 'python-docx', 'Pytest']
   },
+  {
+    name: 'CV Genius AI', type: 'AI resume builder SaaS · 2 months', label: 'Visit live site',
+    url: 'https://cv-genius-ai-ten.vercel.app/', color: 'blue',
+    description: 'A full-stack SaaS platform that turns unstructured input into professional, ATS-optimized resumes with Google Gemini AI. Includes subscription billing, authentication, webhook automation and Redis-backed rate limiting.',
+    highlights: ['Google Gemini generates structured ATS-friendly resume content', 'NextAuth supports OAuth and credential-based login', 'Stripe webhooks automate subscriptions and billing', 'Upstash Redis supports global rate limiting'],
+    tags: ['Next.js', 'React.js', 'JavaScript', 'MongoDB', 'Mongoose', 'Gemini AI', 'Stripe', 'Redis', 'NextAuth.js', 'OAuth', 'REST APIs', 'Webhooks', 'Vercel']
+  },
+  {
+    name: 'Cartify', type: 'Full-stack e-commerce · 1 month', label: 'Visit live site',
+    url: 'https://cartify-frontend-khaki.vercel.app/', color: 'amber',
+    description: 'A responsive MERN e-commerce platform with product management, search, filtering, reviews and an admin dashboard. It supports role-based access, Stripe payments, order webhooks and optimized REST APIs.',
+    highlights: ['JWT, Passport.js and Google OAuth support role-based access', 'Stripe webhooks manage the order lifecycle', 'Product search, filtering, reviews and inventory dashboard', 'Optimized REST APIs and MongoDB schemas'],
+    tags: ['React.js', 'Vite', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'Stripe', 'JWT', 'Passport.js', 'Google OAuth', 'Docker', 'Kubernetes', 'Jenkins', 'AWS EC2', 'Git', 'GitHub']
+  }
 ];
-
 export default function Projects() {
-  const refs = useRef<(HTMLElement | null)[]>([]);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('visible'); }),
-      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
-    );
-    refs.current.forEach((el) => { if (el) observer.observe(el); });
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <section id="projects" className={styles.section}>
-      <div className="section-wrap">
-        <div className={`section-header reveal`} ref={(el) => { refs.current[0] = el; }}>
-          <div className="section-eyebrow">Featured Work</div>
-          <h2 className="section-title">My <span>Projects</span></h2>
-          <div className="section-divider" />
-        </div>
-
-        <div className={styles.grid}>
-          {projects.map((p, i) => (
-            <div
-              key={p.name}
-              className={`${styles.card} reveal`}
-              ref={(el) => { refs.current[i + 1] = el; }}
-              style={{ transitionDelay: `${i * 0.15}s` }}
-            >
-              <div className={styles.header}>
-                <div className={styles.top}>
-                  <div className={`${styles.emoji} ${styles[p.colorClass]}`}>{p.emoji}</div>
-                  <a
-                    href={p.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.iconLink}
-                    title="Live Demo"
-                  >
-                    <ExternalIcon />
-                  </a>
-                </div>
-                <h3 className={styles.projectName}>{p.name}</h3>
-                <p className={styles.projectSubtitle}>{p.subtitle}</p>
-                <p className={styles.projectDesc}>{p.desc}</p>
-                <ul className={styles.features}>
-                  {p.features.map((f) => (
-                    <li key={f}>{f}</li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className={styles.footer}>
-                {p.techs.map((t) => (
-                  <span key={t.label} className={`${styles.badge} ${styles[t.color]}`}>
-                    {t.label}
-                  </span>
-                ))}
-                <a
-                  href={p.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.visitBtn}
-                  style={{ background: p.btnGradient }}
-                >
-                  Visit Live <ArrowIcon />
-                </a>
-              </div>
-            </div>
-          ))}
-        </div>
+  return <section id="projects" className="section tinted"><div className="shell">
+    <div className="section-heading"><p className="eyebrow">01 / Selected work</p><h2>Featured projects</h2><p>Explore my work in AI, financial intelligence and full-stack development.</p></div>
+    <div className="project-grid">{projects.map((p, i) => <article className="project-card" key={p.name}>
+      <div className={`project-art ${p.color}`} aria-hidden="true"><span className="art-grid" /><span className="art-symbol">{['◈', '⌘', '✳', '▦'][i]}</span><span className="art-index">0{i + 1} / PROJECT</span></div>
+      <div className="project-body"><p className="project-type">{p.type}</p><h3>{p.name}</h3><p>{p.description}</p>
+        <ul className="project-highlights">{p.highlights.map(h => <li key={h}>{h}</li>)}</ul>
+        <div className="tags">{p.tags.map(t => <span key={t}>{t}</span>)}</div>
+        <a className="project-link" href={p.url} target="_blank" rel="noreferrer">{p.label} <span aria-hidden="true">↗</span></a>
       </div>
-    </section>
-  );
+    </article>)}</div>
+  </div></section>;
 }

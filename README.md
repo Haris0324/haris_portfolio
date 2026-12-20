@@ -1,27 +1,22 @@
-# Haris Laeeq — Portfolio
+# Haris Laeeq Portfolio
 
-This is my personal portfolio website built using Next.js 14.  
-It showcases my projects, skills, and background in a clean, animated UI.
+A responsive Next.js portfolio featuring projects, work experience, skills, education and contact details.
 
-The goal of this project was to create a fast, modern, and responsive portfolio that reflects real-world frontend and full-stack development practices.
-
----
-
-## 🚀 Tech Stack
-
-- Next.js 14 (App Router)
-- TypeScript
-- CSS Modules
-- Google Fonts (Syne + DM Sans)
-
----
-
-## 🛠️ Running Locally
-
-If you want to run this project on your machine:
-
-### 1. Clone the repository
+## Run locally
 
 ```bash
-git clone https://github.com/Haris0324/portfolio.git
-cd portfolio
+npm ci
+npm run dev
+```
+
+Open http://localhost:3000. To verify a production build, run `npm run build`.
+
+## Content
+
+The page sections live in `src/components`. Global styling lives in `src/styles/globals.css`. Project links and experience details can be edited in their respective components.
+
+## Deployment and contact
+
+Deploy the repository to Vercel using the Next.js preset. The contact form opens the visitor's email application with a prefilled message addressed to haris.laeeq0324@gmail.com. The visitor sends it from their email application.
+
+This site does not require environment variables. A hosted email delivery service would require a separate integration and server-side credentials.

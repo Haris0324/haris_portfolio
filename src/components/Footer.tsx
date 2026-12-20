@@ -1,13 +1,3 @@
-import styles from './Footer.module.css';
-
 export default function Footer() {
-  return (
-    <footer className={styles.footer}>
-      <p>
-        Designed &amp; Built by{' '}
-        <strong className={styles.name}>Haris Laeeq</strong>{' '}
-        · Full-Stack Developer · Islamabad, Pakistan
-      </p>
-    </footer>
-  );
+  return <footer className="site-footer"><div className="shell"><span>© {new Date().getFullYear()} Haris Laeeq · Islamabad, Pakistan</span><a href="#home">Back to top ↑</a></div></footer>;
 }

@@ -2,35 +2,16 @@ import type { Metadata } from 'next';
 import '../styles/globals.css';
 
 export const metadata: Metadata = {
-  title: 'Haris Laeeq — Full-Stack Developer',
-  description:
-    'Full-Stack Web Developer specializing in MERN stack and Next.js ecosystem. Building scalable, production-ready web applications.',
-  keywords: [
-    'Haris Laeeq',
-    'Full-Stack Developer',
-    'MERN Stack',
-    'Next.js',
-    'React',
-    'Node.js',
-    'Web Developer Pakistan',
-  ],
-  authors: [{ name: 'Haris Laeeq' }],
+  title: 'Haris Laeeq | Software Engineer & AI Developer',
+  description: 'Syed Muhammad Haris Laeeq is a software engineer, full-stack developer and AI engineer based in Islamabad, Pakistan. Explore projects, experience and skills.',
+  authors: [{ name: 'Syed Muhammad Haris Laeeq' }],
   openGraph: {
-    title: 'Haris Laeeq — Full-Stack Developer',
-    description:
-      'Full-Stack Web Developer specializing in MERN stack and Next.js ecosystem.',
+    title: 'Haris Laeeq | Software Engineer & AI Developer',
+    description: 'Portfolio of full-stack development, AI projects and professional experience.',
     type: 'website',
   },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <html lang="en">
-      <body>{children}</body>
-    </html>
-  );
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return <html lang="en"><body>{children}</body></html>;
 }
